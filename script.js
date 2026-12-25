@@ -14,11 +14,11 @@ function calculate() {
 
   var tax = roundToTwoDecimals(calculateTax(income, taxRate));
   var total = roundToTwoDecimals(calculateTotal(income, taxRate));
-  var takeHome = roundToTwoDecimals(takeHome(income, taxRate));
+  var takeHomeAmount = roundToTwoDecimals(takeHome(income, taxRate));
 
   document.getElementById('taxResult').textContent = formatCurrency(tax);
   document.getElementById('totalResult').textContent = formatCurrency(total);
-  document.getElementById('takeHomeResult').textContent = formatCurrency(takeHome);
+  document.getElementById('takeHomeResult').textContent = formatCurrency(takeHomeAmount);
 }
 
 function formatCurrency(value) {
