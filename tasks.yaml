@@ -1,0 +1,47 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: npm
+  labels:
+    app: tax-calculator
+spec:
+  description: Installs the npm dependencies for the tax calculator.
+  params:
+    - name: git-repo
+      type: string
+    - name: package-json
+      type: string
+      default: package.json
+  workspaces:
+    - name: shared-volume
+      mountPath: /workspace
+  steps:
+    - name: npminstall
+      image: node:18
+      workingDir: /workspace
+      script: |
+        echo "Running npm install"
+        npm install
+
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: jasmine
+  labels:
+    app: tax-calculator
+spec:
+  description: Runs the Jasmine unit tests for the tax calculator.
+  params:
+    - name: git-repo
+      type: string
+  workspaces:
+    - name: shared-volume
+      mountPath: /workspace
+  steps:
+    - name: jasmine
+      image: node:18
+      workingDir: /workspace
+      script: |
+        echo "Running Jasmine unit tests"
+        npx jasmine

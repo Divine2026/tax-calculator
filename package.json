@@ -1,0 +1,14 @@
+{
+  "name": "tax-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paradise Tax Calculator - IBM Cloud Native, DevOps, Agile, NoSQL final project",
+  "scripts": {
+    "test": "jasmine",
+    "build": "echo built"
+  },
+  "devDependencies": {
+    "jasmine": "^5.13.0",
+    "jasmine-core": "^5.13.0"
+  }
+}

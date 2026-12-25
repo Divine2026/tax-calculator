@@ -1,0 +1,48 @@
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: tax-calculator-pipeline
+  labels:
+    app: tax-calculator
+spec:
+  description: Builds and tests the tax calculator (npm install, tests, build).
+  params:
+    - name: git-repo
+      type: string
+      description: Git repository URL for the tax calculator.
+  workspaces:
+    - name: shared-volume
+  tasks:
+    - name: npminstall
+      taskRef:
+        name: npm
+      params:
+        - name: git-repo
+          value: $(params.git-repo)
+      workspaces:
+        - name: shared-volume
+          workspaceName: shared-volume
+    - name: tests
+      runAfter:
+        - npminstall
+      taskRef:
+        name: jasmine
+      params:
+        - name: git-repo
+          value: $(params.git-repo)
+      workspaces:
+        - name: shared-volume
+          workspaceName: shared-volume
+    - name: build
+      runAfter:
+        - tests
+      taskRef:
+        name: npm
+      params:
+        - name: git-repo
+          value: $(params.git-repo)
+        - name: package-json
+          value: package.json
+      workspaces:
+        - name: shared-volume
+          workspaceName: shared-volume

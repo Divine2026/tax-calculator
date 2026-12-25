@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paradise Tax Calculator</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Paradise Tax Calculator</h1>
+    </header>
+    <main class="card">
+      <label for="income">Annual Income</label>
+      <input id="income" type="number" min="0" step="1" value="50000" />
+      <label for="taxRate">Flat Tax Rate (%)</label>
+      <input id="taxRate" type="number" min="0" max="100" step="0.1" value="15" />
+      <button id="calcBtn" type="button">Calculate Tax</button>
+      <div id="results" class="results">
+        <div>
+          <span>Tax Owed</span>
+          <strong id="taxResult">$0.00</strong>
+        </div>
+        <div>
+          <span>Total Income</span>
+          <strong id="totalResult">$0.00</strong>
+        </div>
+        <div>
+          <span>Take-Home</span>
+          <strong id="takeHomeResult">$0.00</strong>
+        </div>
+      </div>
+    </main>
+    <script src="taxCalculator.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

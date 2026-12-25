@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: #f4f7f2;
+  color: #223;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: #1b5e20;
+  color: #fff;
+  padding: 20px 24px;
+}
+
+.topbar h1 {
+  font-size: 1.8rem;
+}
+
+.card {
+  max-width: 480px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 28px;
+}
+
+.card label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+.card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cfd8cf;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+#calcBtn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #2e7d32;
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+#calcBtn:hover {
+  background: #1b5e20;
+}
+
+.results {
+  margin-top: 24px;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 16px;
+}
+
+.results div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.results strong {
+  color: #2e7d32;
+}

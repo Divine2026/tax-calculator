@@ -1,0 +1,16 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: tax-calculator-pipeline-run
+  labels:
+    app: tax-calculator
+spec:
+  pipelineRef:
+    name: tax-calculator-pipeline
+  params:
+    - name: git-repo
+      value: https://github.com/Divine2026/tax-calculator
+  workspaces:
+    - name: shared-volume
+      emptyDir: {}
+      subPath: tax-calculator
